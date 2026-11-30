@@ -1,0 +1,8 @@
+.DS_Store
+
+# 교수자 배포 자료·보고서·캡처는 저장소에 올리지 않음
+Week13_Docker_KO/
+*.pdf
+*.docx
+captures/
+logs/
