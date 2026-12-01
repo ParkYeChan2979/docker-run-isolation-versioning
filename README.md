@@ -58,6 +58,20 @@ docker image ls wsd13ko
 
 ## 버전 변경 기록
 
-| 버전 | 변경 내용 |
-|---|---|
-| v1 | 제공된 시작 코드. `<h1>Release v1 is online.</h1>` |
+| 버전 | 이미지 태그 | 변경 내용 |
+|---|---|---|
+| v1 | `wsd13ko:v1` | 제공된 시작 코드. `<h1>Release v1 is online.</h1>` |
+| v2 | `wsd13ko:v2` | `index.html` 22행의 제목 문구만 수정. `<h1>Release v2 is online.</h1>` |
+
+```diff
+-  <h1>Release v1 is online.</h1>
++  <h1>Release v2 is online.</h1>
+```
+
+커밋 이력에서도 확인할 수 있습니다: `v1: 제공된 시작 코드 …` → `v2: 제목 문구를 Release v2로 변경`.
+
+### v2가 반영되기까지의 단계
+
+1. **로컬 파일 수정** — 내 컴퓨터의 `index.html`만 바뀝니다. 이미 실행 중인 v1 컨테이너는 그대로 v1을 보여줍니다.
+2. **이미지 빌드** (`docker build -t wsd13ko:v2 .`) — `COPY`가 빌드 시점의 수정된 `index.html`을 새 이미지 `wsd13ko:v2`에 넣습니다. `wsd13ko:v1` 이미지는 그대로 남습니다.
+3. **컨테이너 실행** (`docker run … wsd13ko:v2`) — v2 이미지로 새 컨테이너를 만들어야 v2 페이지가 서비스됩니다. 기존 v1 컨테이너는 자동으로 교체되지 않습니다.
