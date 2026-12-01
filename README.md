@@ -29,11 +29,19 @@
 
 ## 실행 방법
 
+> 저장소의 최종 `index.html`은 **v2**(`Release v2 is online.`) 상태입니다.
+> v1부터 순서대로 재현하려면 아래 2단계처럼 v1 커밋(`b31759d`)의 `index.html`을 꺼낸 뒤 빌드하고, 4단계에서 v2로 되돌립니다.
+
 ```bash
+# 0. 저장소 받기
+git clone https://github.com/ParkYeChan2979/docker-run-isolation-versioning.git
+cd docker-run-isolation-versioning
+
 # 1. 환경 확인
 docker version
 
 # 2. v1 이미지 빌드 및 컨테이너 A 실행
+git checkout b31759d -- index.html      # index.html을 v1 문구로 되돌림
 docker pull nginx:1.28-alpine
 docker build -t wsd13ko:v1 .
 docker run -d --name wsd13ko-a -p 127.0.0.1:18381:80 wsd13ko:v1
@@ -44,6 +52,7 @@ docker run -d --name wsd13ko-b -p 127.0.0.1:18382:80 wsd13ko:v1
 # 브라우저: http://127.0.0.1:18382
 
 # 4. index.html을 v2로 수정한 뒤 v2 이미지 빌드 및 실행
+git checkout main -- index.html         # index.html을 v2 문구로 복원 (= 실습 6의 파일 수정)
 docker build -t wsd13ko:v2 .
 docker run -d --name wsd13ko-v2 -p 127.0.0.1:18383:80 wsd13ko:v2
 # 브라우저: http://127.0.0.1:18383  →  "Release v2 is online."
